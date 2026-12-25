@@ -116,3 +116,11 @@ main{min-width:0}.lesson{overflow:hidden}.lesson-head{background:var(--navy);col
 .final-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0;line-height:1.6}.final-check input{margin-top:5px;min-width:18px;min-height:18px;accent-color:#22765b}
 .lock-panel{text-align:center;padding:32px}.lock-symbol{font-size:40px}
 @media(max-width:600px){.academic-home-row{gap:6px}.academic-home-row .btn{font-size:13px;padding:10px 8px}.academic-hero{padding:17px}.road-stats{gap:5px}.road-stats>div{padding:9px 6px;text-align:center}.road-stats b{font-size:19px}.road-stats span{font-size:11px}.road-stage{padding-inline-start:32px}.road-pin{width:27px;height:27px;font-size:12px}.road-stage:not(:last-child):before{inset-inline-start:12px}.road-card{padding:13px}.road-heading h3{font-size:17px}.road-card .btn{font-size:12px}.academy-nav-inner button{font-size:12px!important;padding:10px 2px!important}.lex-en{font-size:23px}.lex-ar{font-size:16px}.voice-toolbar select{max-width:100%}}
+
+/* Placement entry card, visible next to the greeting even on a small phone. */
+.today-path-control{display:grid;gap:6px;min-width:108px;flex-shrink:0;align-self:center}
+.today-path-control .placement-change{padding:8px 12px;font-size:13px;min-height:40px;white-space:nowrap;text-align:center;color:var(--j-accent);background:var(--j-card);border:1px solid var(--j-line)}
+.today-path-control .placement-change:hover,.today-path-control .placement-change:focus-visible{border-color:var(--j-accent)}
+.today-path-control .today-level{width:100%;box-sizing:border-box}
+.brand h1{overflow-wrap:anywhere}
+@media(max-width:700px){.today-path-control{min-width:102px;gap:5px}.today-path-control .placement-change{padding:7px 9px;font-size:12px;min-height:40px}.today-top>div:first-child{min-width:0}.brand h1{font-size:clamp(14px,3.6vw,20px);line-height:1.35}}

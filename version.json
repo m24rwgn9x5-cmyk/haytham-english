@@ -1,8 +1,8 @@
 {
-  "version": "9.0.0",
+  "version": "9.1.0",
   "assets": {
-    "index.html": "b09c41d297220b7aaa4575c5f436f5f310f36df17c2c64a173a1a486abe035a5",
-    "styles.css": "27ec7bc2b004e58d7017a27bdd8ce37a35e36e50c241450df1f33dd946998631",
+    "index.html": "68f9a92cbf35ea095ddd952778d53bb1b855a00e50ecdd39c3d5ec005704ad2f",
+    "styles.css": "06fd09fb96d2084598931c71202f59928e3775a7e9fcc209048e55004cade48f",
     "data.js": "de77cc6746a14c6410fe0910128ed645ad969a10fd44e821d18c8726673d6cd9",
     "academy-data.js": "abe1a8cf2eb42c913b421a229617955e84668c608b77f3cc56163019c781ef45",
     "academy-extra.js": "fcdd14fca3fb30f1cb5ccc0966b6746b92f718a140476468246125c42e77f7ad",
@@ -35,9 +35,9 @@
     "media-pack-13.js": "1e4bd09f42be0ec732bfbbd58b0716a90039c0d283c7b30cdd2cdf4c3aa08856",
     "media-pack-14.js": "4d9063e41473cb506d51a380928816d563660a12454e8ff7991856b76c0b517e",
     "media-pack-15.js": "3ac2c4d537f90aecd5e9870cc0ebe05a16824ea72f29e6c0d005666bb4783b14",
-    "manifest.webmanifest": "65da39b34bde26e84c3effd3cc741608c5a73219c2222b3591b02a101a3e0dd5",
+    "manifest.webmanifest": "cdaa6e38ed0b5f30046059c43582fa092a4e35efcccc0f52720569de36f22487",
     "icon-192.png": "163a127d7ceb6787df12a1ea96f16ae8e1f25828bffc5f0a8ae57122712a7105",
     "icon-512.png": "e955e6fecc9379f7cf7c59c646459baccb4b1447c3c74a1ee0d03cbe56f4a010",
-    "privacy.html": "e29fd47a149ce31bdd60e3eeaa16001afd6be482362da20c816464b067097102"
+    "privacy.html": "0e45021d920b8fe97491c5d99bdf9e8331da10c0516354281e6ea62e131ea1f4"
   }
 }

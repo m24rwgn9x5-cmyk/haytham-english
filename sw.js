@@ -1,7 +1,7 @@
 /* Independent PWA — versioned manifests and content-addressed files.
  * Identical audio/image assets aren't duplicated when a release changes.
  */
-const RELEASE='9.0.0';
+const RELEASE='9.1.0';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='haytham-english:'+encodeURIComponent(ROOT.pathname)+':';
 const CACHE=PREFIX+'files';
