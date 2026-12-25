@@ -1,0 +1,17 @@
+{
+  "version": "7.1.0",
+  "assets": {
+    "index.html": "ae9a47fc61252a0c9616f2c084a62183f2321a0ab29101e861cd90bce6ac2a8b",
+    "styles.css": "2afa62758bc92bc17cce55d416db498416f899d4844d71ab879801dab5f2873e",
+    "data.js": "1ab71adacc9af58c4801c56d5aa871ef8a55e157b8ea5054f3ddbfcf303310a9",
+    "academy-data.js": "967171755aabace8f414360d1c89c611f12715f9814bc9181ceac573940674b3",
+    "academy-extra.js": "ee47f0f6b262eb924f54c39a06feae95c0271c7c82fc4ed579c85ca5eb9ededf",
+    "journey-data.js": "373837338d8b08f8d1a702bde7cc15187d9680c4469a910070940f154a6cd43e",
+    "visual-data.js": "1c2a6024334828564314983682f6f86531e17bb44e7c7e75d882d7c9ec697d0a",
+    "foundation-data.js": "142d98193534554b6cc88cffdb36cb165f81ccba88291bd80ba467360ad00d79",
+    "manifest.webmanifest": "65da39b34bde26e84c3effd3cc741608c5a73219c2222b3591b02a101a3e0dd5",
+    "icon-192.png": "163a127d7ceb6787df12a1ea96f16ae8e1f25828bffc5f0a8ae57122712a7105",
+    "icon-512.png": "e955e6fecc9379f7cf7c59c646459baccb4b1447c3c74a1ee0d03cbe56f4a010",
+    "privacy.html": "e29fd47a149ce31bdd60e3eeaa16001afd6be482362da20c816464b067097102"
+  }
+}
