@@ -1,7 +1,7 @@
 {
-  "version": "8.0.3",
+  "version": "8.0.4",
   "assets": {
-    "index.html": "ee2b4d2cb70d6269518884fc70d466faebb7c99e3f31986451202c5dd070b8ac",
+    "index.html": "2fceb4dc1b4dc641871a3cf2179c6ced767b08c78d3c0ecef4feff3efd46fbb2",
     "styles.css": "27ec7bc2b004e58d7017a27bdd8ce37a35e36e50c241450df1f33dd946998631",
     "data.js": "bd8eb612a88f6794cd6ba269cb6c6021a22a5a1498d1bbf1d3eeb1813769593b",
     "academy-data.js": "afc0da9fde0c943fd026977f4f344e069cf1119a74543f08e2eb8c6a0ddb1918",

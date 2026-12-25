@@ -1,7 +1,7 @@
 /* Independent PWA — versioned manifests and content-addressed files.
  * Identical audio/image assets aren't duplicated when a release changes.
  */
-const RELEASE='8.0.3';
+const RELEASE='8.0.4';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='haytham-english:'+encodeURIComponent(ROOT.pathname)+':';
 const CACHE=PREFIX+'files';
@@ -27,12 +27,20 @@ async function installRelease(){
   await cache.put(manifestKey(RELEASE),new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}}));
  }catch(e){for(const k of newKeys)await cache.delete(k);throw e}
 }
-self.addEventListener('install',e=>e.waitUntil(installRelease().catch(async err=>{console.warn('Offline install failed:',err.name,err.message);for(const client of await self.clients.matchAll({includeUncontrolled:true,type:'window'}))if(client.url.startsWith(ROOT.href))client.postMessage({type:'OFFLINE_INSTALL_ERROR',reason:err.name});throw err})));
-self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting())});
+async function notifyClients(data){for(const client of await self.clients.matchAll({includeUncontrolled:true,type:'window'}))if(client.url.startsWith(ROOT.href))client.postMessage(data)}
+let storagePromise=null;
+async function prepare(){if(storagePromise)return storagePromise;storagePromise=(async()=>{try{await installRelease();await notifyClients({type:'OFFLINE_READY'});return true}catch(err){console.warn('Offline install failed:',err.name,err.message);await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name});return false}finally{storagePromise=null}})();return storagePromise}
+// If old and new releases together exceed quota, allow an online update to wait.
+// Old release assets remain intact until activation is accepted; localStorage is untouched.
+self.addEventListener('install',e=>e.waitUntil(installRelease().catch(async err=>{if(err.name!=='QuotaExceededError')throw err;await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name});})));
+self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting());if(e.data?.type==='PREPARE_OFFLINE')e.waitUntil(prepare())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- const cache=await caches.open(CACHE),m=await cachedManifest(cache);
+ const cache=await caches.open(CACHE);let m=await cachedManifest(cache);
+ if(!m){
+  // Only after activation, and only with a verified current manifest online, reclaim outdated cache objects.
+  try{const r=await fetch(at('version.json'),{cache:'no-store',credentials:'same-origin'}),remote=await r.json();if(!r.ok||!valid(remote))throw Error('Release unavailable');const keep=new Set(ASSETS.map(name=>blobKey(remote.assets[name])));for(const req of await cache.keys())if(!keep.has(req.url))await cache.delete(req);await prepare();m=await cachedManifest(cache)}catch(err){await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name})}
+ }
  if(m){const keep=new Set([manifestKey(RELEASE),...ASSETS.map(name=>blobKey(m.assets[name]))]);for(const req of await cache.keys())if(!keep.has(req.url))await cache.delete(req)}
- // Other scopes and learner localStorage are never changed.
  for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);
  await self.clients.claim();
 })()));
@@ -46,6 +54,7 @@ self.addEventListener('fetch',e=>{
   if(m){const key=blobKey(m.assets[asset]),r=await cache.match(key);if(r)return unpack(r);
    try{const verified=await getVerified(asset,m.assets[asset]);await cache.put(key,await pack(verified.clone(),asset));return verified}catch(e){}
   }
+  try{const response=await fetch(at(asset),{cache:'reload',credentials:'same-origin'});if(response.ok)return response}catch(err){}
   return new Response('المحتوى غير متاح حاليًا. اتصل بالإنترنت وأعد المحاولة.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
  })());
 });
