@@ -85,3 +85,34 @@ main{min-width:0}.lesson{overflow:hidden}.lesson-head{background:var(--navy);col
 .voice-toolbar select{border:1px solid var(--line,#dbe4e8);border-radius:9px;background:var(--surface,#fff);color:var(--ink);padding:6px 10px;font:inherit;min-height:36px;max-width:100%}
 .voice-toolbar #voiceInfo{font-size:.75rem}
 @media(max-width:600px){.voice-toolbar{padding:6px 12px;gap:6px}.voice-label{flex-basis:100%}.voice-toolbar #voiceInfo{flex-basis:100%;line-height:1.4}.voice-toolbar select{min-height:40px}}
+
+/* Academic pathway and level-based vocabulary */
+.academic-home-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.academic-hero{padding:28px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#183f3d,#266c62);margin:18px 0 22px;text-align:right}
+.academic-hero.small{padding:22px}
+.academic-hero h2{margin:7px 0 10px;font-size:clamp(22px,4vw,34px);color:#fff}
+.academic-hero p{max-width:760px;color:#e5f5ef;margin:0 0 12px;line-height:1.75}
+.academic-hero .eyebrow{color:#b5e9cc}
+.road-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.road-stats>div{background:#ffffff16;border:1px solid #ffffff30;border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.road-stats b{font-size:24px;color:#fff;direction:ltr}.road-stats span{font-size:13px;color:#d9f4e8}
+.academic-road{display:grid;gap:16px;position:relative;margin:12px 0 25px}
+.road-stage{position:relative;padding-inline-start:44px}
+.road-stage:not(:last-child):before{content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:-16px;border-inline-start:2px solid var(--j-line,#ccdcd4)}
+.road-pin{position:absolute;inset-inline-start:0;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e5eee8;color:#335b4d;font-weight:800;border:2px solid #c0d6c8}
+.road-open .road-pin,.road-passed .road-pin{background:#237a5d;color:white;border-color:#237a5d}
+.road-card{padding:20px;border:1px solid var(--j-line,#d6e3dc);background:var(--j-card,var(--surface,#fff));border-radius:16px;border-inline-start:4px solid var(--accent,#397d66)}
+.road-locked .road-card{border-inline-start-color:#a9b5b2}
+.road-heading{display:flex;align-items:center;gap:12px;margin-bottom:8px}.road-heading h3{margin:0 0 4px;font-size:20px}
+.road-code{font-weight:800;white-space:nowrap;padding:10px 13px;border-radius:11px;background:var(--accent,#397d66);color:#fff;font-size:19px;direction:ltr}
+.road-status{font-size:12px;color:var(--muted,#64756e)}
+.road-count{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 7px}.road-count b{font-size:22px;font-weight:800}.road-count span{font-size:13px;opacity:.8}
+.road-example{padding:12px 14px;background:var(--j-soft,#eaf5ef);border-radius:10px;margin:12px 0 10px;display:grid;gap:5px}.road-example span{font-size:16px;font-weight:650;text-align:left}.road-example small{font-size:13px;color:var(--muted,#54695d)}
+.road-card>small{display:block;margin-top:6px;color:var(--muted,#68786d)}
+.road-card .course-actions,.lex-word .course-actions{justify-content:flex-start;flex-wrap:wrap}
+.lex-list{display:grid;gap:12px;margin:12px 0}.lex-word{padding:16px;background:var(--j-card,var(--surface,#fff));border:1px solid var(--j-line,#d6e3dc);border-radius:15px}
+.lex-word-main{display:flex;align-items:center;justify-content:space-between;gap:10px}.lex-en{font-size:25px;font-weight:750;display:inline-block;font-family:system-ui,sans-serif}.lex-ar{font-size:17px;margin-top:8px;line-height:1.6}.lex-check{color:#24835d;font-size:25px;font-weight:bold}.lex-word small{color:var(--muted,#68786d)}
+.lex-bottom{padding:18px}.lex-bottom select{padding:9px;min-width:100px;border:1px solid var(--j-line,#d6e3dc);border-radius:8px;margin:5px}
+.final-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0;line-height:1.6}.final-check input{margin-top:5px;min-width:18px;min-height:18px;accent-color:#22765b}
+.lock-panel{text-align:center;padding:32px}.lock-symbol{font-size:40px}
+@media(max-width:600px){.academic-home-row{gap:6px}.academic-home-row .btn{font-size:13px;padding:10px 8px}.academic-hero{padding:17px}.road-stats{gap:5px}.road-stats>div{padding:9px 6px;text-align:center}.road-stats b{font-size:19px}.road-stats span{font-size:11px}.road-stage{padding-inline-start:32px}.road-pin{width:27px;height:27px;font-size:12px}.road-stage:not(:last-child):before{inset-inline-start:12px}.road-card{padding:13px}.road-heading h3{font-size:17px}.road-card .btn{font-size:12px}.academy-nav-inner button{font-size:12px!important;padding:10px 2px!important}.lex-en{font-size:23px}.lex-ar{font-size:16px}.voice-toolbar select{max-width:100%}}

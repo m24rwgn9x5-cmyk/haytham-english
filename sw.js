@@ -1,11 +1,11 @@
 /* Independent PWA — versioned manifests and content-addressed files.
  * Identical audio/image assets aren't duplicated when a release changes.
  */
-const RELEASE='7.1.0';
+const RELEASE='8.0.2';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='haytham-english:'+encodeURIComponent(ROOT.pathname)+':';
 const CACHE=PREFIX+'files';
-const ASSETS=['index.html','styles.css','data.js','academy-data.js','academy-extra.js','journey-data.js','visual-data.js','foundation-data.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
+const ASSETS=['index.html','styles.css','data.js','academy-data.js','academy-extra.js','journey-data.js','visual-data.js','foundation-data.js','lexicon-0.js','lexicon-1.js','lexicon-2.js','lexicon-3.js','lexicon-4.js','lexicon-5.js','lexicon-6.js','lexicon-7.js','lexicon-8.js','lexicon-9.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
 const at=name=>new URL(name,ROOT).href;
 const blobKey=hash=>at('__haytham_cache__/'+hash);
 const manifestKey=version=>at('__haytham_release__/'+version+'.json');
@@ -23,7 +23,7 @@ async function installRelease(){
   await cache.put(manifestKey(RELEASE),new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}}));
  }catch(e){for(const k of newKeys)await cache.delete(k);throw e}
 }
-self.addEventListener('install',e=>e.waitUntil(installRelease()));
+self.addEventListener('install',e=>e.waitUntil(installRelease().catch(async err=>{console.warn('Offline install failed:',err.name,err.message);for(const client of await self.clients.matchAll({includeUncontrolled:true,type:'window'}))if(client.url.startsWith(ROOT.href))client.postMessage({type:'OFFLINE_INSTALL_ERROR',reason:err.name});throw err})));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE),m=await cachedManifest(cache);
