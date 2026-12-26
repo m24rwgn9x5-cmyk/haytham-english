@@ -1,12 +1,12 @@
 /* Independent PWA — versioned manifests and content-addressed files.
  * Identical audio/image assets aren't duplicated when a release changes.
  */
-const RELEASE='10.4.2';
+const RELEASE='10.8.1';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='haytham-english:'+encodeURIComponent(ROOT.pathname)+':';
 const CACHE=PREFIX+'files';
-const CORE=['index.html','styles.css','data.js','academy-data.js','academy-extra.js','journey-data.js','visual-data.js','foundation-data.js','lexicon-0.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
-const MEDIA=Array.from({length:452},(_,i)=>'media-pack-'+i+'.js');
+const CORE=['index.html','styles.css','data.js','academy-data.js','academy-extra.js','journey-data.js','visual-data.js','foundation-data.js','lexicon-0.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html','p4-A2.json','p4-B1.json','p4-B2.json'];
+const MEDIA=Array.from({length:506},(_,i)=>'media-pack-'+i+'.js');
 const ASSETS=[...CORE,...MEDIA];
 const at=name=>new URL(name,ROOT).href;
 const blobKey=hash=>at('__haytham_cache__/'+hash);
@@ -34,7 +34,13 @@ let storagePromise=null;
 async function prepare(){if(storagePromise)return storagePromise;storagePromise=(async()=>{try{await installRelease(true);await notifyClients({type:'OFFLINE_READY'});return true}catch(err){console.warn('Offline install failed:',err.name,err.message);await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name});return false}finally{storagePromise=null}})();return storagePromise}
 // If old and new releases together exceed quota, allow an online update to wait.
 // Old release assets remain intact until activation is accepted; localStorage is untouched.
-self.addEventListener('install',e=>e.waitUntil(installRelease().catch(async err=>{if(err.name!=='QuotaExceededError')throw err;await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name});})));
+// Auto-activate only after all essential files have been verified and stored.
+// This updates old bookmarks (including ?v=... links) on the next navigation.
+// A page already open is notified via controllerchange; it is not forced out of a test.
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ try{await installRelease();await self.skipWaiting()}
+ catch(err){if(err.name!=='QuotaExceededError')throw err;await notifyClients({type:'OFFLINE_INSTALL_ERROR',reason:err.name})}
+})()));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting());if(e.data?.type==='PREPARE_OFFLINE')e.waitUntil(prepare())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);let m=await cachedManifest(cache);

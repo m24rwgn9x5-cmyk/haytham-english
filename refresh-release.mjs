@@ -25,7 +25,7 @@ const content=['LESSONS','ACADEMY','ACADEMY_EXTENSION','JOURNEY_DATA','VISUAL_DA
 const hash=s=>"'sha256-"+crypto.createHash('sha256').update(s,'utf8').digest('base64')+"'";
 const policy="default-src 'self'; script-src 'self' "+[...new Set([...inline,...content].map(hash))].join(' ')+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self'; connect-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 h=h.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g,'').replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
-const assets=['index.html','styles.css',...data,...Array.from({length:452},(_,i)=>'media-pack-'+i+'.js'),'manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
+const assets=['index.html','styles.css',...data,'p4-A2.json','p4-B1.json','p4-B2.json',...Array.from({length:506},(_,i)=>'media-pack-'+i+'.js'),'manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
 const hashes=Object.fromEntries(assets.map(f=>[f,crypto.createHash('sha256').update(f==='index.html'?h:fs.readFileSync(f)).digest('hex')]));
 fs.writeFileSync('index.html',h);fs.writeFileSync('sw.js',sw);fs.writeFileSync('version.json',JSON.stringify({version:next,assets:hashes},null,2)+'\n');
 console.log('Prepared release '+next+'; upload all changed files together in the same commit.');

@@ -216,3 +216,59 @@ main{min-width:0}.lesson{overflow:hidden}.lesson-head{background:var(--navy);col
 .returning-learner{border-inline-start:4px solid var(--green)}
 .reviewed-example .btn{margin-top:4px;min-height:44px}
 @media(max-width:480px){.backup-notice,.install-guide,.returning-learner{padding:13px}.backup-actions .btn{flex:1;min-width:120px}.academy-nav-inner{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* Phase 2 A1 checkpoint preview, integrated into existing layout. */
+.p2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:12px 24px}
+.p2-card{background:var(--panel,#fff);border:1px solid var(--line,#dce6e1);border-radius:18px;padding:20px;min-width:0;box-shadow:0 4px 16px #13382b08}
+.p2-card h3{margin-block:14px 8px}
+.p2-card p{margin-block:8px 12px}
+.p2-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.p2-status{font-size:.86rem;color:var(--muted,#60756c);font-weight:700}
+.p2-section-title{margin:24px 0 8px;font-size:1.15rem}
+.p2-note{border-inline-start:4px solid #84ad9b}
+.p2-unit-link{padding:12px 0 18px;margin-bottom:12px;border-bottom:1px solid var(--line,#dce6e1)}
+.p2-unit-link p{margin:6px 0 10px}
+.p2-quiz h2{font-size:1.35rem;margin-block:16px 12px}
+.p2-quiz .p2-listen{text-align:center;padding:15px 10px}
+.p2-quiz .p2-listen p{margin-top:0}
+.p2-quiz .p2-listen .btn{margin:5px}
+.p2-fill{width:100%;padding:15px 16px;margin:10px 0 18px;border:1px solid var(--line,#a5bdb3);border-radius:12px;min-height:52px;font-size:1.2rem;color:inherit;background:transparent}
+.p2-fill:focus{outline:2px solid #458a70;outline-offset:2px}
+.p2-order-result,.p2-word-bank{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-height:64px;padding:12px;margin:12px 0;border-radius:12px}
+.p2-order-result{border:2px dashed #aac9b8;background:#aacaaf15}
+.p2-word-bank{border:1px solid var(--line,#dce6e1)}
+.p2-token{padding:10px 14px;font-size:1rem;min-height:44px}
+.p2-order-result .p2-token{background:#c6e8d566;border-radius:8px;font-weight:600}
+.p2-submit{margin-top:16px}
+.p2-missed{border-top:1px solid var(--line,#dce6e1);padding:16px 0}
+.p2-missed p{margin:7px 0}
+.p2-missed b{color:var(--accent,#24654e)}
+.p2-confirm{display:flex;align-items:center;gap:8px;margin:8px 0;min-height:44px}
+.p2-transcript{font-size:1.15rem;line-height:1.85;white-space:normal}
+@media(max-width:700px){.p2-grid{grid-template-columns:1fr;gap:12px}.p2-card{padding:16px}.p2-submit .btn{width:100%}.p2-quiz h2{font-size:1.15rem}}
+.dark .p2-card,[data-theme="dark"] .p2-card{background:var(--panel,#18302e)}
+
+/* Phase 3 — accessible review cards and local writing */
+.p3-panel{max-width:780px;margin:0 auto 18px;display:grid;gap:14px}
+.p3-panel h2,.p3-panel h3,.p3-panel p{margin:0}
+.p3-panel label{display:block;font-weight:700}
+.p3-input{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--line,#b7c8c2);border-radius:12px;padding:12px 15px;font:inherit;background:var(--surface,#fff);color:inherit}
+.p3-input:focus-visible{outline:3px solid #429c83;outline-offset:2px}
+.p3-input:disabled{opacity:.85}
+textarea.p3-input{resize:vertical;min-height:116px}
+.p3-count{font-weight:700;color:inherit}
+.p3-listen{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.p3-feedback{padding:15px;border:1px solid var(--line,#d1dfd8);border-radius:12px;display:grid;gap:10px}
+.p3-feedback[hidden]{display:none!important}
+.p3-good{border-inline-start:5px solid #288467}
+.p3-retry{border-inline-start:5px solid #bc8b37}
+.p3-answer{font-size:1.55rem;font-weight:700}
+.p3-word{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.p3-word strong{font-size:1.4rem}
+.p3-hard-card{max-width:780px;margin:0 auto 12px}
+.p3-examples{display:grid;gap:10px}
+.p3-error-question{display:grid;gap:12px;padding:14px 0;border-top:1px solid var(--line,#bccdc4)}
+.p3-panel .btn,.p3-hard-card .btn{min-height:44px}
+@media(max-width:520px){.p3-panel{padding:15px}.p3-panel .course-actions{display:flex;flex-wrap:wrap}.p3-panel .course-actions .btn{flex:1 1 130px}.p3-listen .btn{flex:1 1 130px}.p3-error-question .answer-grid{grid-template-columns:1fr}}
+
+.p4-audio-part{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:8px}.p4-audio-part>span{font-size:.85rem;color:var(--muted);min-width:85px}
