@@ -203,3 +203,16 @@ main{min-width:0}.lesson{overflow:hidden}.lesson-head{background:var(--navy);col
 .report-error{min-height:44px;padding:8px 12px;font-size:.84rem;border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .support-status{max-width:1120px;margin:10px auto;padding:12px 18px;border:1px solid #e8c98c;background:#fff3db;color:#66430e;border-radius:12px;text-align:center}
 @media(max-width:650px){.internal-nav{padding:0 14px;margin-top:8px}.support-status{margin:8px 14px}}
+
+/* Phase 1: progress protection and explicit sentence listening. */
+.backup-notice,.install-guide,.returning-learner{border:1px solid var(--line);margin:0 0 14px;border-radius:16px;padding:16px 18px}
+.backup-notice h3,.install-guide h3,.returning-learner h3{margin:0 0 6px;font-size:1.05rem}
+.backup-notice p,.install-guide p,.returning-learner p{margin:6px 0;line-height:1.65}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.backup-actions .btn{min-height:44px}
+.backup-date{font-size:.85rem;color:var(--muted)}
+.backup-inline-status:empty{display:none}
+.backup-inline-status{color:var(--green);font-size:.85rem}
+.returning-learner{border-inline-start:4px solid var(--green)}
+.reviewed-example .btn{margin-top:4px;min-height:44px}
+@media(max-width:480px){.backup-notice,.install-guide,.returning-learner{padding:13px}.backup-actions .btn{flex:1;min-width:120px}.academy-nav-inner{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
