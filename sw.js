@@ -1,12 +1,12 @@
 /* Independent PWA — versioned manifests and content-addressed files.
  * Identical audio/image assets aren't duplicated when a release changes.
  */
-const RELEASE='9.1.0';
+const RELEASE='9.3.1';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='haytham-english:'+encodeURIComponent(ROOT.pathname)+':';
 const CACHE=PREFIX+'files';
 const CORE=['index.html','styles.css','data.js','academy-data.js','academy-extra.js','journey-data.js','visual-data.js','foundation-data.js','lexicon-0.js','lexicon-1.js','lexicon-2.js','lexicon-3.js','lexicon-4.js','lexicon-5.js','lexicon-6.js','lexicon-7.js','lexicon-8.js','lexicon-9.js','manifest.webmanifest','icon-192.png','icon-512.png','privacy.html'];
-const MEDIA=Array.from({length:16},(_,i)=>'media-pack-'+i+'.js');
+const MEDIA=Array.from({length:21},(_,i)=>'media-pack-'+i+'.js');
 const ASSETS=[...CORE,...MEDIA];
 const at=name=>new URL(name,ROOT).href;
 const blobKey=hash=>at('__haytham_cache__/'+hash);
